@@ -1,0 +1,35 @@
+
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/signup.css' %}">
+{% endblock %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<section class="signup-page">
+    <div class="signup-card">
+        <h1>Inscription</h1>
+        <p>Créez un compte pour accéder à votre espace personnel.</p>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-field">
+                <label for="id_username">Nom d'utilisateur</label>
+                {{ form.username }}
+            </div>
+            <div class="form-field">
+                <label for="id_password1">Mot de passe</label>
+                {{ form.password1 }}
+            </div>
+            <div class="form-field">
+                <label for="id_password2">Confirmer le mot de passe</label>
+                {{ form.password2 }}
+            </div>
+            <button type="submit" class="btn btn-primary">Créer un compte</button>
+        </form>
+        <p class="small-text">Vous avez déjà un compte ? <a href="{% url 'main:login' %}">Connectez-vous</a>.</p>
+    </div>
+</section>
+{% endblock %}

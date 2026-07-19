@@ -1,0 +1,57 @@
+.contact-section {
+    padding: 32px 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.contact-card,
+.contact-form {
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
+}
+
+.contact-card h2 {
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.contact-card p {
+    color: #cbd5e1;
+    line-height: 1.75;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 18px;
+    color: #cbd5e1;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(15, 23, 42, 0.85);
+    color: #e2e8f0;
+}
+
+.contact-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+@media (max-width: 1000px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}

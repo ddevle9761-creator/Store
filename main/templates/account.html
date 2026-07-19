@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/account.css' %}">
+{% endblock %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <aside class="account-sidebar">
+        <button class="sidebar-toggle" type="button" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="sidebar-menu">
+            <a href="#infos" class="sidebar-link active">Mes informations</a>
+            <a href="#panier" class="sidebar-link">Mon panier</a>
+            <a href="{% url 'main:product_list' %}" class="sidebar-link">Continuer mes achats</a>
+        </div>
+    </aside>
+
+    <div class="account-card">
+        <div id="infos" class="account-section-block">
+            <h1>Mon compte</h1>
+            <p>Bienvenue, <strong>{{ user.username }}</strong>.</p>
+            <ul class="account-info-list">
+                <li><strong>Email :</strong> {{ user.email|default:'(non renseigné)' }}</li>
+                <li><strong>ID utilisateur :</strong> {{ user.id }}</li>
+                <li><strong>Date de création :</strong> {{ user.date_joined|date:'d/m/Y H:i' }}</li>
+            </ul>
+        </div>
+
+        <div id="panier" class="account-section-block">
+            <h2>Votre panier</h2>
+            {% if cart_items %}
+                <ul class="account-info-list">
+                    {% for item in cart_items %}
+                        <li>
+                            <strong>{{ item.product.nom }}</strong> — {{ item.quantity }} article{{ item.quantity|pluralize }} — {{ item.product.prix }} F
+                            <div class="cart-actions">
+                                <a href="{% url 'main:update_cart_item' item.id 'decrease' %}" class="btn btn-secondary">-</a>
+                                <a href="{% url 'main:update_cart_item' item.id 'increase' %}" class="btn btn-secondary">+</a>
+                                <a href="{% url 'main:update_cart_item' item.id 'remove' %}" class="btn btn-danger">Supprimer</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Votre panier est vide.</p>
+            {% endif %}
+        </div>
+
+        <div class="account-actions">
+            <a href="{% url 'main:logout' %}" class="btn btn-secondary">Se déconnecter</a>
+            <a href="{% url 'main:product_list' %}" class="btn btn-primary">Retour à la boutique</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

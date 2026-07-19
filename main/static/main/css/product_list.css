@@ -1,0 +1,115 @@
+.page-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 32px 0 24px;
+}
+
+.page-hero > div {
+    max-width: 600px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.produit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.produit-card {
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.produit-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 32px 90px rgba(37, 99, 235, 0.25);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.produit-image {
+    min-height: 240px;
+    background-color: #0f172a;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.produit-body {
+    padding: 24px;
+    flex: 1;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #7dd3fc;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.produit-status.available {
+    background: rgba(20, 184, 166, 0.16);
+    color: #5eead4;
+}
+
+.produit-status.unavailable {
+    background: rgba(248, 113, 113, 0.18);
+    color: #fecaca;
+}
+
+.produit-body h2,
+.produit-body p {
+    color: #f8fafc;
+}
+
+.produit-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px 24px;
+    border-top: 1px solid rgba(148, 163, 184, 0.09);
+}
+
+.produit-prix {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #7dd3fc;
+}
+
+@media (max-width: 760px) {
+    .page-hero {
+        flex-direction: column;
+    }
+
+    .produit-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/produit_detail.css' %}">
+{% endblock %}
+
+{% block title %}{{ product.nom }} - Boutique{% endblock %}
+
+{% block content %}
+<section class="detail-grid">
+    {% if product.image %}
+        <div class="detail-image" style="background-image: url('{{ product.image.url }}');"></div>
+    {% else %}
+        <div class="detail-image">
+            <div class="image-placeholder">Aucune image disponible</div>
+        </div>
+    {% endif %}
+    <div class="detail-info">
+        <span class="eyebrow">Détails du produit</span>
+        <h1>{{ product.nom }}</h1>
+        <p class="product-category">Catégorie : {{ product.categories }}</p>
+        <p class="produit-status {% if product.disponible %}available{% else %}unavailable{% endif %}">{% if product.disponible %}En stock{% else %}Rupture de stock{% endif %}</p>
+        <p class="produit-prix detail-price">{{ product.prix }} F</p>
+        <p class="product-description">Référence produit : {{ product.model }}.</p>
+        <p class="product-description">Profitez d'une présentation claire et d'un achat facile pour ce produit de qualité.</p>
+        <div class="detail-actions">
+            <form method="post" action="{% url 'main:add_to_cart' product.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Ajouter au panier</button>
+            </form>
+            <a href="{% url 'main:product_list' %}" class="btn btn-secondary">Retour vers la boutique</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

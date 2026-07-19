@@ -1,0 +1,54 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <section class="admin-hero">
+        <div>
+            <p class="admin-eyebrow">Dashboard</p>
+            <h1>Bienvenue sur le tableau de bord</h1>
+            <p>Gérer votre application depuis sans disperser l'expérience.</p>
+        </div>
+        <div class="admin-actions">
+            <a class="btn btn-primary" href="{% url 'admin:main_main_model_add' %}">Ajouter un produit</a>
+            <a class="btn btn-secondary" href="{% url 'main:signup' %}">Se déconnecter</a>
+        </div>
+    </section>
+
+    <section class="admin-widgets">
+        <article class="widget-card widget-primary">
+            <span>Produits</span>
+            <strong>Voir et gérer tous vos articles</strong>
+            <a href="{% url 'admin:main_main_model_changelist' %}">Voir la liste</a>
+        </article>
+        <article class="widget-card widget-info">
+            <span>Actions rapides</span>
+            <strong>Ajouter un nouvel élément</strong>
+            <a href="{% url 'admin:main_main_model_add' %}">Ajouter un produit</a>
+        </article>
+
+        <article class="widget-card widget-secondary">
+            <span>Navigation</span>
+            <strong>Accès rapide aux modules</strong>
+            <a href="/admin/">Actualiser</a>
+        </article>
+
+    </section>
+
+    <section class="admin-app-grid">
+        {% for app in app_list %}
+            <div class="app-card">
+                <header>
+                    <h2>{{ app.name }}</h2>
+                    <p>{{ app.app_label }}</p>
+                </header>
+                <ul>
+                    {% for model in app.models %}
+                        <li><a href="{{ model.admin_url }}">{{ model.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

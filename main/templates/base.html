@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Boutique en ligne{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header" id="site-header">
+        <div class="page-container header-top">
+            <a href="{% url 'main:home' %}" class="brand">
+                <span class="brand-mark">B</span>
+                <span class="brand-text">Boutique</span>
+            </a>
+            <nav class="site-nav">
+                <a href="javascript:history.back()" class="nav-link back-link">← Retour</a>
+                <a href="{% url 'main:home' %}" class="nav-link">Accueil</a>
+                <a href="{% url 'main:product_list' %}" class="nav-link">Produits</a>
+                <a href="{% url 'main:about' %}" class="nav-link">À propos</a>
+                <a href="{% url 'main:contact' %}" class="nav-link">Contact</a>
+                {% if user.is_authenticated %}
+                    <div class="nav-auth-block">
+                        <a href="{% url 'main:account' %}" class="nav-link">Mon compte</a>
+                        <a href="{% url 'main:cart' %}" class="nav-link">Panier
+                            {% if cart_count %}
+                                ({{ cart_count }})
+                            {% endif %}
+                        </a>
+                        <span class="nav-user">Bonjour {{ user.username }}</span>
+                        <a href="{% url 'main:logout' %}" class="nav-link">Déconnexion</a>
+                    </div>
+                {% else %}
+                    <div class="nav-auth-block">
+                        <a href="{% url 'main:login' %}" class="nav-link">Connexion</a>
+                        <a href="{% url 'main:signup' %}" class="nav-link">Inscription</a>
+                    </div>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-container main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-container footer-grid">
+            <p>© 2026 Boutique. Tous droits réservés.</p>
+            <p>Commerce en ligne cohérent et professionnel.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/about.css' %}">
+{% endblock %}
+
+{% block title %}À propos - Boutique{% endblock %}
+
+{% block content %}
+<section class="page-section about-section">
+    <span class="eyebrow">À propos</span>
+    <h1>Une boutique en ligne pensée pour vos besoins</h1>
+    <p>Notre site présente une sélection d'articles de qualité et une expérience d'achat fluide. Chaque fiche produit est conçue pour vous aider à choisir rapidement.</p>
+    <div class="about-grid">
+        <div class="about-card">
+            <h2>Des produits choisis</h2>
+            <p>Chaque article est sélectionné pour son style, sa qualité et son attractivité commerciale.</p>
+        </div>
+        <div class="about-card">
+            <h2>Offres claires</h2>
+            <p>Les informations de prix, disponibilité et référence sont présentées de manière transparente.</p>
+        </div>
+        <div class="about-card">
+            <h2>Navigation simple</h2>
+            <p>Une organisation de pages claires pour offrir une expérience de boutique cohérente.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

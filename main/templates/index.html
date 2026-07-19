@@ -1,0 +1,70 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/home.css' %}">
+{% endblock %}
+
+{% block title %}Accueil - Boutique{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Boutique en ligne</span>
+        <h1>Bienvenue dans notre collection d’articles</h1>
+        <p>Explorez des produits tendances, découvrez nos meilleures ventes et achetez en toute confiance.</p>
+        <div class="hero-actions">
+            <a href="{% url 'main:product_list' %}" class="btn btn-primary">Voir la boutique</a>
+            <a href="{% url 'main:about' %}" class="btn btn-secondary">En savoir plus</a>
+        </div>
+    </div>
+    <div class="hero-summary">
+        <article class="summary-card hero-card">
+            <span>Produits</span>
+            <strong>{{ total_products }}</strong>
+        </article>
+        <article class="summary-card hero-card">
+            <span>En stock</span>
+            <strong>{{ available_products }}</strong>
+        </article>
+        <article class="summary-card hero-card">
+            <span>Rupture</span>
+            <strong>{{ soldout_products }}</strong>
+        </article>
+    </div>
+</section>
+
+<section class="page-section featured-section">
+    <div class="section-header">
+        <span class="eyebrow">Sélection</span>
+        <h2>Produits en vedette</h2>
+        <p>Voici une sélection de produits disponibles pour vos achats rapides et stylés.</p>
+    </div>
+    <div class="produit-grid">
+        {% for p in featured %}
+            <article class="produit-card">
+                {% if p.image %}
+                    <div class="produit-image" style="background-image: url('{{ p.image.url }}');"></div>
+                {% else %}
+                    <div class="produit-image image-placeholder">Aucune image</div>
+                {% endif %}
+                <div class="produit-body">
+                    <div class="card-meta">
+                        <span class="tag">{{ p.categories }}</span>
+                        <span class="produit-status {% if p.disponible %}available{% else %}unavailable{% endif %}">{% if p.disponible %}Disponible{% else %}Rupture{% endif %}</span>
+                    </div>
+                    <h2 class="produit-nom">{{ p.nom }}</h2>
+                    <p class="produit-model">Réf. : {{ p.model }}</p>
+                </div>
+                <div class="produit-footer">
+                    <div>
+                        <span class="produit-prix">{{ p.prix }} F</span>
+                        <p class="small-text">Livraison rapide</p>
+                    </div>
+                    <a href="{% url 'main:product_detail' p.pk %}" class="btn btn-primary small">Voir</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/contact.css' %}">
+{% endblock %}
+
+{% block title %}Contact - Boutique{% endblock %}
+
+{% block content %}
+<section class="page-section contact-section">
+    <span class="eyebrow">Contact</span>
+    <h1>Contactez-nous</h1>
+    <p>Nous sommes disponibles pour répondre à vos questions sur les produits et les commandes.</p>
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h2>Support clientèle</h2>
+            <p><a href="mailto:ddevle9761@gmail.com">douramaiga@gmail.com</a></p>
+            <p><a href="tel:+223 73178829">+223 73178829</a> </p>
+        </div>
+        <form class="contact-form">
+            <label>
+                Nom complet
+                <input type="text" placeholder="Votre nom">
+            </label>
+            <label>
+                E-mail
+                <input type="email" placeholder="votre@email.com">
+            </label>
+            <label>
+                Message
+                <textarea placeholder="Votre demande"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

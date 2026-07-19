@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/product_list.css' %}">
+{% endblock %}
+
+{% block title %}Produits - Boutique{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div>
+        <span class="eyebrow">Catalogue</span>
+        <h1>Nos produits disponibles</h1>
+        <p>Parcourez toute notre collection et choisissez les articles qui correspondent à votre style et votre budget.</p>
+    </div>
+    <div class="hero-actions">
+        <a href="{% url 'main:home' %}" class="btn btn-secondary">Retour à l'accueil</a>
+        <a href="#produit-list" class="btn btn-primary">Voir les produits</a>
+    </div>
+</section>
+
+<section id="produit-list" class="produit-grid">
+    {% for p in produit %}
+        <article class="produit-card">
+            {% if p.image %}
+                <div class="produit-image" style="background-image: url('{{ p.image.url }}');"></div>
+            {% else %}
+                <div class="produit-image image-placeholder">Aucune image</div>
+            {% endif %}
+            <div class="produit-body">
+                <div class="card-meta">
+                    <span class="tag">{{ p.categories }}</span>
+                    <span class="produit-status {% if p.disponible %}available{% else %}unavailable{% endif %}">{% if p.disponible %}Disponible{% else %}Rupture{% endif %}</span>
+                </div>
+                <h2 class="produit-nom">{{ p.nom }}</h2>
+                <p class="produit-model">Réf. : {{ p.model }}</p>
+            </div>
+            <div class="produit-footer">
+                <div>
+                    <span class="produit-prix">{{ p.prix }} F</span>
+                </div>
+                <a href="{% url 'main:product_detail' p.pk %}" class="btn btn-primary small">Détails</a>
+            </div>
+        </article>
+    {% empty %}
+        <p class="no-publication">Aucun produit trouvé pour le moment.</p>
+    {% endfor %}
+</section>
+{% endblock %}
